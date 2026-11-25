@@ -18,9 +18,34 @@ class App < Sinatra::Base
         erb(:'todos/index')
     end
 
+    get '/todos/new' do
+        erb(:'todos/new')
+    end
+ 
+    get '/todos/:id/edit' do |id|
+        @todo = db.execute("SELECT * FROM todos WHERE id=?", id).first
+        erb(:'todos/edit')
+    end
+
+    # :id måste vara sist för att id kan vara vad som helst
     get '/todos/:id' do |id|
         @todo = db.execute("SELECT * FROM todos WHERE id=?", id).first
         erb(:'todos/show')
     end
 
+    post '/todos' do
+        db.execute("INSERT INTO todos(name, description, completed) VALUES ('#{params["name"]}', '#{params["desc"]}', 0)")
+        redirect("/todos")
+    end
+
+    post '/todos/:id/delete' do |id|
+        db.execute("DELETE FROM todos WHERE id=?", id)
+        redirect("/todos")
+    end
+
+    post '/todos/edit' do
+        ap params
+        db.execute("UPDATE todos SET name='#{params["name"]}', description='#{params["desc"]}', completed='#{params["completed"]}' WHERE id=#{params["id"]}")
+        redirect("/todos/#{params["id"]}")
+    end
 end

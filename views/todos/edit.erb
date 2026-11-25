@@ -1,0 +1,16 @@
+<a href="/todos">Lista</a>
+<h2>Uppdatera todo</h2>
+<form action="/todos/edit" method="post">
+    <input hidden type=text name="id" value="<%=@todo["id"]%>"> 
+    namn:
+    <input type="text" name="name" value="<%=@todo["name"]%>">
+    Beskrivning:
+    <input type="text" name="desc" value="<%=@todo["description"]%>">
+    Färdig:
+    <%if @todo["completed"] == 1%>
+        <input type="checkbox" checked name="completed">
+    <%else%>
+        <input type="checkbox" name="completed">
+    <%end%>
+    <input type="submit" value="Spara todo">
+</form>

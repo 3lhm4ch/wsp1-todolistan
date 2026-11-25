@@ -1,5 +1,15 @@
+<a href="todos/new">ny todo</a>
+
 <ol>
     <% @todos.each do |todo|%>
-        <li> <a href="/todos/<%=todo["id"]%>"> <%= todo["name"] %></a></li>
+        <li> 
+            <a href="/todos/<%=todo["id"]%>"> <%= todo["name"] %></a>
+            <form action="/todos/<%=todo["id"]%>/delete" method="post">
+                <input type="submit" value="Ta bort">
+            </form>
+            <form action="/todos/<%=todo["id"]%>/edit" method="GET">
+                <input type="submit" value="uppdatera">
+            </form>
+        </li>
     <%end%>
 </ol>

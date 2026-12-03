@@ -27,7 +27,7 @@ class App < Sinatra::Base
         erb(:'todos/edit')
     end
 
-    # :id måste vara sist för att id kan vara vad som helst
+    # :den här måste vara sist för att :id kan vara vad som helst
     get '/todos/:id' do |id|
         @todo = db.execute("SELECT * FROM todos WHERE id=?", id).first
         erb(:'todos/show')

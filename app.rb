@@ -43,6 +43,12 @@ class App < Sinatra::Base
         redirect("/todos")
     end
 
+    post '/todos/:id/toggle' do |id|
+        completed = params["completed"]
+        db.execute("UPDATE todos SET completed = ? WHERE id = ?", [completed, id.to_i])
+        redirect("/todos")
+    end
+
     post '/todos/edit' do
         ap params
         db.execute("UPDATE todos SET name='#{params["name"]}', description='#{params["desc"]}', completed='#{params["completed"]}' WHERE id=#{params["id"]}")

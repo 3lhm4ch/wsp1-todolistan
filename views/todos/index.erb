@@ -10,6 +10,18 @@
             <form action="/todos/<%=todo["id"]%>/edit" method="GET">
                 <input type="submit" value="uppdatera">
             </form>
+            
+            <form action="/todos/<%= todo["id"] %>/toggle" method="post">
+                <input type="hidden" name="completed" value="0">
+            <label>
+                <input type="checkbox" name="completed" value="1"
+                <% if todo["completed"].to_i == 1 %>
+                    <%= "checked"%>
+                <%end%> onchange="this.form.submit()">
+                Klart?
+            </label>
+            </form>
+
         </li>
     <%end%>
 </ol>

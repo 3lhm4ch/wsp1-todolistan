@@ -1,5 +1,27 @@
 <a href="todos/new">ny todo</a>
 
+<% if @cat_id != nil%>
+    <h2> <%= @categories[@cat_id.to_i-1]["name"] %> </h2>
+<%else%>
+    <h2> Alla todos</h2>
+<%end%>
+
+<form action="/categories" method="post">
+    <select name="categories">
+        <% @categories.each do |kat|%>
+            <option value="<%= kat["id"]%>"> <%= kat["name"]%> </option>
+        <%end%>
+    </select>   
+    <input type="submit" value="Sök">
+</form>
+
+<form action="/todos" method="get">
+    <input type="submit" value="Ta bort filter">
+</form>
+<% if @todos == []%>
+    <p>Inga todos i kategorin hittades :(</p>
+<% else %>
+
 <ol>
     <% @todos.each do |todo|%>
         <li> 
@@ -25,3 +47,5 @@
         </li>
     <%end%>
 </ol>
+
+<%end%>

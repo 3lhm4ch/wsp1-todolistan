@@ -14,17 +14,29 @@ class App < Sinatra::Base
     end
 
     get '/todos' do     
-        @todos = db.execute("SELECT * FROM todos")   
+        @todos = db.execute("SELECT todos.*, categories.name AS category_name 
+        FROM todos 
+        INNER JOIN categories 
+        ON categories_id = categories.id")
+        @categories = db.execute("SELECT * FROM categories")
         erb(:'todos/index')
     end
 
     get '/todos/new' do
+        @categories = db.execute("SELECT * FROM categories")
         erb(:'todos/new')
     end
  
     get '/todos/:id/edit' do |id|
         @todo = db.execute("SELECT * FROM todos WHERE id=?", id).first
         erb(:'todos/edit')
+    end
+
+    get "/fruits/categories/:id" do |id|
+      @todos = db.execute("SELECT * FROM todos WHERE categories_id=?", id)
+      @categories = db.execute("SELECT * FROM categories")
+      @cat_id = id
+      erb(:"todos/index")
     end
 
     # :den här måste vara sist för att :id kan vara vad som helst
@@ -34,9 +46,13 @@ class App < Sinatra::Base
     end
 
     post '/todos' do
-        db.execute("INSERT INTO todos(name, description, completed) VALUES ('#{params["name"]}', '#{params["desc"]}', 0)")
+        db.execute("INSERT INTO todos(name, description, completed, categories_id) VALUES ('#{params["name"]}', '#{params["desc"]}', 0, '#{params["categories_id"]}')")
         redirect("/todos")
     end
+
+    post "/categories" do
+      redirect("/fruits/categories/#{params["categories"]}")
+    end 
 
     post '/todos/:id/delete' do |id|
         db.execute("DELETE FROM todos WHERE id=?", id)

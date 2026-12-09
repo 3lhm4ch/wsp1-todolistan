@@ -5,5 +5,11 @@
     <input type="text" name="name">
     Beskrivning:
     <input type="text" name="desc">
+    Kategori:
+    <select name="categories_id">
+        <% @categories.each do |kat|%>
+        <option value="<%= kat["id"]%>"><%= kat["name"]%></option>
+        <%end%>
+    </select>
     <input type="submit" value="Spara todo">
 </form>
